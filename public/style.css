@@ -1,0 +1,212 @@
+/* RESET — clean slate */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* BODY — dark bg, light text, nice font */
+body {
+    font-family: system-ui, sans-serif;
+    background: #111;
+    color: #eee;
+}
+
+/* NAV — sticky, blurred glass bar */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(17, 17, 17, 0.8);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #222;
+}
+
+/* NAV LIST — horizontal, centered */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* NAV LINKS — pill shaped on hover */
+nav ul li a {
+    color: #999;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+nav ul li a:hover {
+    color: #fff;
+    background: #222;
+}
+
+/* HEADING — centered, purple gradient text */
+h1 {
+    text-align: center;
+    font-size: 2rem;
+    margin: 2rem 0;
+    color: #a78bfa;
+}
+
+/* HIDE default hr from navbar.ejs */
+hr { display: none; }
+
+/* CONTAINER — center content, max width */
+.container {
+    max-width: 500px;       /* don't stretch too wide */
+    margin: 0 auto;         /* center horizontally */
+    padding: 0 1rem;        /* side breathing room */
+}
+
+/* FORM — stack fields vertically with gap */
+form {
+    display: flex;
+    flex-direction: column; /* stack top to bottom */
+    gap: 1rem;              /* space between fields */
+}
+
+/* INPUT & TEXTAREA — dark fields with border */
+input, textarea {
+    padding: 0.8rem;           /* inner spacing */
+    font-size: 1rem;
+    font-family: inherit;      /* match body font */
+    color: #eee;               /* light text */
+    background: #1a1a1a;       /* slightly lighter than body */
+    border: 1px solid #333;    /* subtle border */
+    border-radius: 8px;        /* rounded corners */
+    outline: none;             /* remove default blue outline */
+}
+
+/* FOCUS STATE — purple glow when typing */
+input:focus, textarea:focus {
+    border-color: #a78bfa;     /* purple border */
+}
+
+/* TEXTAREA — taller for descriptions */
+textarea {
+    min-height: 100px;         /* give it some height */
+    resize: vertical;          /* only allow vertical resize */
+}
+
+/* BUTTON — purple bg, white text */
+button {
+    padding: 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: #7c3aed;      /* purple */
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;           /* hand icon on hover */
+}
+
+button:hover {
+    background: #6d28d9;      /* darker purple on hover */
+}
+
+/* TASK LIST — remove bullets, center, add spacing */
+.task-list {
+    list-style: none;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* TASK ITEM — dark card, content left, button right */
+.task-item {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;              /* side by side */
+    align-items: center;        /* vertically centered */
+    justify-content: space-between; /* text left, button right */
+    gap: 1rem;
+}
+
+/* TASK TITLE — bold, white */
+.task-content {
+    flex: 1;                   /* take up remaining space */
+}
+
+.task-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #eee;
+    margin-bottom: 0.3rem;
+}
+
+/* TASK DESCRIPTION — smaller, muted */
+.task-description {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+/* DELETE ICON — red circle button */
+.delete-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 50%;           /* circle */
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.delete-item:hover {
+    background: #b91c1c;
+}
+
+.update-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 50%;           /* circle */
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.update-item:hover {
+    background: #1d4ed8;
+}
+
+/* CHECKBOX — custom purple checkbox */
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #7c3aed;    /* purple when checked */
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* DELETE SELECTED BUTTON — left-aligned above list */
+.delete-items {
+    display: block;
+    max-width: 500px;
+    margin: 0 auto 1rem;
+    text-align: left;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    background: #dc2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-items:hover {
+    background: #b91c1c;
+}

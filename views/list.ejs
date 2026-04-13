@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Task List</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/style.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+    </head>
+    <body>
+        <%- include("navbar") %> <!-- this will include the navbar.ejs template in this template. This is a way to reuse code and avoid duplication. -->
+        <h1>Task List Page</h1>
+        <form action="/multiple-delete" method="post">
+        <button class="delete-items">
+            Delete Selected Tasks
+        </button>
+        <ul class="task-list"> 
+            <% for(let task=0; task<result.length; task++) { %> <!-- this will loop through the result array and render the task field of each document in the array. We will replace this with the actual data from the database later. -->
+                <li class="task-item">
+                    <input type="checkbox" name="select-task" value="<%= result[task]._id %>">
+                    <div class="task-content">
+                        <div class="task-title"><%= result[task].title %></div>
+                        <div class="task-description"><%= result[task].description %></div>
+                    </div>
+                    <a href="/delete/<%= result[task]._id %>" class="delete-item"><span class="material-symbols-outlined">delete</span></a>
+                    <a href="/update/<%= result[task]._id %>" class="update-item"><span class="material-symbols-outlined">edit</span></a>
+                </li>
+            <% } %>
+        </ul>
+        </form>
+        
+        <script src="" async defer></script>
+    </body>
+</html>
